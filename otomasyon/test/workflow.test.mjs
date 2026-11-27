@@ -15,3 +15,5 @@ test("tek secret ANTHROPIC_API_KEY", () => {
   const secretler = [...yml.matchAll(/secrets\.(\w+)/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(secretler)], ["ANTHROPIC_API_KEY"]);
 });
+test("checkout dalın en güncel halini alır (sıradaki çalışma eski durum.json görmesin)", () =>
+  assert.match(yml, /actions\/checkout@v5\s*\n\s*with:\s*\n\s*ref: \$\{\{ github\.ref_name \}\}/));

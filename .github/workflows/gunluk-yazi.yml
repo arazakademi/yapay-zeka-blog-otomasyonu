@@ -43,7 +43,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # Dalın EN GÜNCEL halini al: arka arkaya iki çalışma olursa ikincisi
+      # birincinin yazdığı durum.json'u görsün, aynı konuyu tekrar yazmasın.
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
