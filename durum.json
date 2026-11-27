@@ -1,4 +1,12 @@
 {
-  "gunluk": { "tarih": null, "yazi": 0 },
-  "yazilanlar": {}
+  "gunluk": {
+    "tarih": "2026-11-27",
+    "yazi": 1
+  },
+  "yazilanlar": {
+    "1": {
+      "slug": "evde-kompost-nasil-yapilir-apartmanda-kokusuz-kompost-rehberi",
+      "tarih": "2026-11-27"
+    }
+  }
 }
