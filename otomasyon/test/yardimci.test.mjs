@@ -36,3 +36,8 @@ test("jsonOku bozuk dosyada anlaşılır hata verir", () => {
   writeFileSync(join(k, "bozuk.json"), '{\n  "a": 1,\n}');
   assert.throws(() => jsonOku("bozuk.json", k), /bozuk\.json okunamadı: JSON hatası/);
 });
+test("jsonOku son elemandan sonraki fazla virgülün satırını söyler", () => {
+  const k = mkdtempSync(join(tmpdir(), "yrd-"));
+  writeFileSync(join(k, "konular.json"), '{\n  "konular": [\n    { "no": 1 },\n    { "no": 2 },\n  ]\n}');
+  assert.throws(() => jsonOku("konular.json", k), /konular\.json okunamadı: JSON hatası \(satır 4\)/);
+});

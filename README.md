@@ -41,7 +41,7 @@ Vercel siteyi yeniden yayınlar
    - **Settings → Limits** bölümünden harcama limiti koyun.
    - **API Keys → Create Key** ile bir anahtar oluşturun. `sk-ant-` ile başlayan anahtarı kopyalayın; bir daha gösterilmez.
 3. **Anahtarı repoya ekleyin.** Yeni reponuzda **Settings → Secrets and variables → Actions → New repository secret** bölümünü açın. Name: `ANTHROPIC_API_KEY`. Secret: kopyaladığınız anahtar.
-4. **Yazma iznini açın.** **Settings → Actions → General → Workflow permissions** bölümünde **Read and write permissions** seçip kaydedin.
+4. **Yazma iznini açın.** **Settings → Actions → General → Workflow permissions** bölümünde **Read and write permissions** seçip kaydedin. Workflow dosyası yazma iznini zaten kendisi istiyor ve çoğu kişisel hesapta bu yeterli; bu ayar, iznin repo tarafında kapalı olmadığından emin olmak için.
 5. **Siteyi Vercel'de yayınlayın.** https://vercel.com adresine GitHub hesabınızla girin.
    - **Add New → Project** deyin ve reponuzu seçin. Ayarlara dokunmayın; Astro otomatik tanınır.
    - **Deploy** deyin. Birkaç dakika sonra siteniz `https://<proje-adı>.vercel.app` adresinde açılır.
@@ -89,7 +89,7 @@ Saati değiştirmek için `.github/workflows/gunluk-yazi.yml` dosyasındaki `cro
 | `... okunamadı: JSON hatası (satır N)` | O dosyada virgül ya da tırnak hatası var. Satır numarasına bakın; en sık hata son elemandan sonra fazladan virgül koymaktır. |
 | `konular.json: ... "baslik" eksik` / `iki kez kullanılmış` | Konu listesinde eksik ya da tekrar eden bilgi var. |
 | `Yazı 3 turda denetimden geçemedi` | Claude kuralları tutturamadı. Kurallar çok sıkı olabilir (ör. kelime aralığı dar); `kurallar.json` dosyasını gevşetin. |
-| `Yazı repoya gönderilemedi` | Kurulumun 4. adımı (yazma izni) yapılmamış olabilir. |
+| `Yazı repoya gönderilemedi` | Yazı üretildi ama repoya kaydedilemedi. Önce kurulumun 4. adımını (yazma izni) kontrol edin. Ayar doğruysa en sık sebep, aynı anda repoya başka bir değişikliğin gelmesidir: **Run workflow** ile tekrar deneyin. |
 | `Bugünün kotası dolu` | Hata değil: bugünün yazısı zaten yayınlandı. |
 | `Tüm konular yazıldı` | Hata değil: `konular.json` dosyasına yeni konu ekleyin. |
 

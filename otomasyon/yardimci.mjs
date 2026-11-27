@@ -86,7 +86,9 @@ export function jsonOku(yol, kok) {
   try {
     return JSON.parse(metin);
   } catch (e) {
-    const konum = Number((e.message.match(/position (\d+)/) || [])[1]);
+    // Node çoğu hatada konumu verir; "son elemandan sonra fazla virgül" hatasında vermez, onu kendimiz buluruz.
+    const fazlaVirgul = metin.search(/,\s*[\]}]/);
+    const konum = Number((e.message.match(/position (\d+)/) || [])[1] ?? (fazlaVirgul >= 0 ? fazlaVirgul : NaN));
     const satir = Number.isFinite(konum) ? metin.slice(0, konum).split("\n").length : null;
     const yer = satir ? ` (satır ${satir})` : "";
     throw new Error(`${yol} okunamadı: JSON hatası${yer}. Virgül veya tırnak eksik ya da fazla olabilir.`);
