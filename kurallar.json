@@ -1,0 +1,16 @@
+{
+  "_aciklama_kelime": "Yazının en az ve en fazla kelime sayısı.",
+  "kelime": [600, 1200],
+  "_aciklama_en_az_ara_baslik": "Yazıda en az kaç ara başlık (## ile başlayan satır) olmalı.",
+  "en_az_ara_baslik": 2,
+  "_aciklama_aciklama_karakter": "Arama sonuçlarında görünen kısa açıklamanın en az ve en fazla karakter sayısı.",
+  "aciklama_karakter": [110, 160],
+  "_aciklama_etiket_sayisi": "Yazıya verilecek etiket sayısı (en az, en fazla).",
+  "etiket_sayisi": [2, 5],
+  "_aciklama_yasak_kaliplar": "Yazıda geçmesini istemediğiniz klişe ifadeler. Kendi listenizi yazabilirsiniz.",
+  "yasak_kaliplar": ["günümüzde", "sonuç olarak", "unutmayın ki", "mükemmel bir seçim", "eşsiz", "vazgeçilmez"],
+  "_aciklama_benzerlik_esigi": "Yeni yazı, eski bir yazıyla bu orandan fazla ortak cümle parçası taşırsa reddedilir (0.15 = yüzde 15).",
+  "benzerlik_esigi": 0.15,
+  "_aciklama_en_fazla_duzeltme_turu": "Denetimden geçemeyen yazı Claude'a en fazla kaç kez düzelttirilsin.",
+  "en_fazla_duzeltme_turu": 2
+}
