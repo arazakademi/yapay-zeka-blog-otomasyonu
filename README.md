@@ -85,6 +85,8 @@ Saati değiştirmek için `.github/workflows/gunluk-yazi.yml` dosyasındaki `cro
 | `Bugünün kotası dolu` | Hata değil: bugünün yazısı zaten yayınlandı. |
 | `Tüm konular yazıldı` | Hata değil: `konular.json` dosyasına yeni konu ekleyin. |
 
+**Vercel'de repom listede çıkmıyor:** Vercel'in GitHub uygulaması yalnızca seçili repolara erişiyor olabilir. Listenin altındaki **Adjust GitHub App Permissions** bağlantısına tıklayın, **Repository access** bölümünde reponuzu ekleyip **Save** deyin. Listenin üstündeki hesap seçicide doğru GitHub hesabının seçili olduğundan da emin olun.
+
 **Çalışma yeşil ama site güncellenmedi:** Vercel'de projenizin **Deployments** sekmesine bakın.
 - "Yeni yazı" kaydı için bir yayın görünmüyorsa, kaydı atan hesabın Vercel projesine erişimi olmayabilir. Workflow kaydı Actions'ı başlatan GitHub hesabının adıyla atar. Vercel'e aynı GitHub hesabıyla girdiğinizden emin olun.
 - Yayın görünüyor ama hata vermişse, hatanın kaydına tıklayın; çoğunlukla bir yazı dosyasının üst kısmındaki biçim bozulmuştur.
