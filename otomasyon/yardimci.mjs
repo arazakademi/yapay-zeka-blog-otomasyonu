@@ -17,7 +17,7 @@ export function slugYap(baslik, mevcut = new Set()) {
       .toLocaleLowerCase("tr")
       .replace(/[çğıöşü]/g, (h) => HARF[h])
       .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
       .slice(0, 80)
