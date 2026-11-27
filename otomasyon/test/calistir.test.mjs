@@ -17,7 +17,9 @@ const sahteYazi = (konu) => ({
 
 function geciciProje() {
   const k = mkdtempSync(join(tmpdir(), "proje-"));
-  for (const d of ["ayarlar.json", "konular.json", "kurallar.json", "durum.json", "talimat.md"]) cpSync(join(KOK, d), join(k, d));
+  for (const d of ["ayarlar.json", "konular.json", "kurallar.json", "talimat.md"]) cpSync(join(KOK, d), join(k, d));
+  // durum.json repodakinden kopyalanmaz: ilk yazıdan sonra o dosya "bugün kota dolu" der ve testler bozulur.
+  writeFileSync(join(k, "durum.json"), JSON.stringify({ gunluk: { tarih: null, yazi: 0 }, yazilanlar: {} }));
   mkdirSync(join(k, "src/content/yazilar"), { recursive: true });
   return k;
 }

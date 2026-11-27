@@ -63,9 +63,17 @@ Değiştireceğiniz her şey dört dosyada. Dosyayı GitHub'da açıp kalem simg
 | `konular.json` | Yazılacak konuların listesi | Kendi konularınızı yazın. Her konuda `no` (benzersiz sayı), `baslik` ve isteğe bağlı `notlar` olsun. Yazılmış bir konunun `no` değerini değiştirmeyin. |
 | `talimat.md` | Claude'a verilen yazı talimatı | Blogunuzun okurunu, sesini ve kendi kurallarınızı yazın. `BURAYI DEĞİŞTİRİN` notları yol gösterir. |
 | `kurallar.json` | Yazının denetlendiği kurallar | Kelime aralığı, ara başlık sayısı, açıklama uzunluğu, etiket sayısı, yasak ifadeler, benzerlik eşiği, düzeltme turu sayısı. |
-| `ayarlar.json` | Genel ayarlar | `site_adi`, `model` (`claude-opus-5-5`, daha ucuz: `claude-sonnet-5-5`, `claude-haiku-5-5`), `effort` (`low`/`medium`/`high`), `gunluk_yazi`. |
+| `ayarlar.json` | Genel ayarlar | `site_adi`, `model` (`claude-opus-5-5`, daha ucuz: `claude-sonnet-5-5`, `claude-haiku-5-5`), `effort` (`low`/`medium`/`high`), `gunluk_yazi` (bir günde en fazla kaç yazı; aşağıya bakın). |
 
 Saati değiştirmek için `.github/workflows/gunluk-yazi.yml` dosyasındaki `cron` satırını düzenleyin. Saatler UTC'dir; Türkiye saatinden 3 çıkarın.
+
+**Günde birden fazla yazı:** Her çalışma tek yazı yazar. `gunluk_yazi` yalnızca bir günde en fazla kaç yazıya izin verildiğini belirler. Günde 2 yazı için `gunluk_yazi` değerini 2 yapın ve workflow dosyasında `cron` satırının altına ikinci bir saat ekleyin:
+
+```yaml
+  schedule:
+    - cron: "10 6 * * *"    # 09:10
+    - cron: "10 15 * * *"   # 18:10
+```
 
 `durum.json` dosyasını elle değiştirmeyin; hangi konunun yazıldığını otomasyon orada tutar.
 
