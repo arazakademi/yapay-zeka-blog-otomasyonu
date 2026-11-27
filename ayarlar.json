@@ -1,0 +1,12 @@
+{
+  "_aciklama_site_adi": "Blogunuzun adı. Sitenin üst kısmında görünür.",
+  "site_adi": "Benim Blogum",
+  "_aciklama_model": "Yazıyı yazan Claude modeli. Daha ucuz seçenekler: \"claude-sonnet-5-5\" veya \"claude-haiku-5-5\".",
+  "model": "claude-opus-5-5",
+  "_aciklama_effort": "Claude'un ne kadar düşüneceği: \"low\", \"medium\" veya \"high\". Yüksek ayar daha pahalıdır.",
+  "effort": "low",
+  "_aciklama_gunluk_yazi": "Her gün kaç yazı yayınlansın.",
+  "gunluk_yazi": 1,
+  "_aciklama_saat_dilimi": "Günün hangi saat dilimine göre sayılacağı.",
+  "saat_dilimi": "Europe/Istanbul"
+}

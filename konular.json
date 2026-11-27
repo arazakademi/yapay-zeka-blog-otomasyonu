@@ -1,0 +1,15 @@
+{
+  "_aciklama": "Yazılacak konular. Sırayla, her gün bir tane yazılır. Yeni konu eklerken 'no' benzersiz olmalı; yazılmış bir konunun 'no' değerini değiştirmeyin.",
+  "konular": [
+    { "no": 1, "baslik": "Evde kompost nasıl yapılır?", "notlar": "Apartman dairesi için de uygulanabilir yöntemler, koku sorununu önlemek." },
+    { "no": 2, "baslik": "Balkonda domates yetiştirmek için bilmeniz gerekenler", "notlar": "Saksı boyu, güneş süresi, sulama sıklığı." },
+    { "no": 3, "baslik": "Kahve demlemenin 5 yolu ve farkları", "notlar": "French press, filtre, moka pot, Türk kahvesi, soğuk demleme." },
+    { "no": 4, "baslik": "Evde ekmek mayası nasıl hazırlanır?", "notlar": "Ekşi maya; gün gün adımlar, sık yapılan hatalar." },
+    { "no": 5, "baslik": "Yeni başlayanlar için koşu programı", "notlar": "Haftada 3 gün, 8 hafta; sakatlanmamak için öneriler." },
+    { "no": 6, "baslik": "Elektrik faturasını düşürmenin pratik yolları", "notlar": "Bekleme modundaki cihazlar, beyaz eşya kullanımı, aydınlatma." },
+    { "no": 7, "baslik": "Kitap okuma alışkanlığı nasıl kazanılır?", "notlar": "Günde 20 dakika, telefonla ilişki, not alma." },
+    { "no": 8, "baslik": "Evde bitkiler neden sararır?", "notlar": "Fazla sulama, ışık, saksı drenajı; nasıl teşhis edilir." },
+    { "no": 9, "baslik": "Bütçe yapmaya nereden başlanır?", "notlar": "Gelir-gider takibi, 50/30/20 yöntemi, küçük hedefler." },
+    { "no": 10, "baslik": "İyi bir uyku için akşam rutini", "notlar": "Ekran ışığı, oda sıcaklığı, kafein saati." }
+  ]
+}
