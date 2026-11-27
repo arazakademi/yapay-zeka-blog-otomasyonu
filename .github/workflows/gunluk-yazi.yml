@@ -1,0 +1,81 @@
+# Günlük yazı otomasyonu
+#
+# NE ZAMAN ÇALIŞIR?
+#   - Her gün Türkiye saatiyle 09:10'da kendiliğinden (cron saatleri UTC'dir: 06:10 UTC = 09:10 TR).
+#   - İstediğiniz an: Actions → Günlük Yazı → Run workflow.
+#
+# NE YAPAR?
+#   1. Repoyu sanal bir bilgisayara indirir ve gerekli paketleri kurar.
+#   2. otomasyon/calistir.mjs dosyasını çalıştırır: Claude yazıyı yazar, program denetler.
+#   3. Yeni yazıyı ve durum.json dosyasını repoya geri kaydeder (commit).
+#   4. Vercel bu kaydı görür ve siteyi yeniden yayınlar.
+#
+# DENEME: "Run workflow" ekranında "Deneme" kutusunu işaretlerseniz yazı yayınlanmaz;
+#         önizleme dosyası çalışmanın "Artifacts" bölümüne konur.
+
+name: Günlük Yazı
+
+on:
+  schedule:
+    - cron: "10 6 * * *"
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: "Deneme: yazıyı üret ama YAYINLAMA (önizleme Artifacts altında)"
+        type: boolean
+        default: false
+      konu_no:
+        description: "Belirli bir konu numarası (boş bırakırsanız sıradaki konu)"
+        required: false
+        default: ""
+
+# Otomasyonun yazıyı bu repoya kaydedebilmesi için yazma izni.
+permissions:
+  contents: write
+
+# Aynı anda iki çalışma olmasın; ikincisi birincinin bitmesini bekler.
+concurrency:
+  group: gunluk-yazi
+  cancel-in-progress: false
+
+jobs:
+  yazi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Yazıyı üret
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KONU_NO: ${{ inputs.konu_no }}
+          DENEME: ${{ inputs.deneme }}
+        run: |
+          ARGS=""
+          if [ -n "$KONU_NO" ]; then ARGS="--no $KONU_NO"; fi
+          if [ "$DENEME" = "true" ]; then ARGS="$ARGS --deneme"; fi
+          node otomasyon/calistir.mjs $ARGS
+
+      - name: Deneme önizlemesini yükle
+        if: ${{ always() && inputs.deneme }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: onizleme
+          path: cikti/
+
+      # Kaydı sizin adınızla atıyoruz: Vercel, botun attığı kayıtları yayınlamayabilir.
+      - name: Yazıyı repoya kaydet
+        if: ${{ always() && !inputs.deneme }}
+        run: |
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add src/content/yazilar durum.json
+          if git diff --cached --quiet; then echo "Yeni yazı yok."; exit 0; fi
+          git commit -m "Yeni yazı: $(TZ=Europe/Istanbul date +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          echo "::error::Yazı repoya gönderilemedi."; exit 1

@@ -1,0 +1,21 @@
+---
+// Tek bir yazının sayfası: /yazi/<adres>
+import { getCollection, render } from 'astro:content';
+import Sayfa from '../../layouts/Sayfa.astro';
+
+export async function getStaticPaths() {
+  const yazilar = await getCollection('yazilar');
+  return yazilar.map((y) => ({ params: { slug: y.id }, props: { yazi: y } }));
+}
+const { yazi } = Astro.props;
+const { Content } = await render(yazi);
+const tarih = yazi.data.tarih.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Sayfa baslik={yazi.data.baslik} aciklama={yazi.data.aciklama}>
+  <article>
+    <h1>{yazi.data.baslik}</h1>
+    <div class="tarih">{tarih}</div>
+    <Content />
+    {yazi.data.etiketler.length > 0 && <p class="etiket">Etiketler: {yazi.data.etiketler.join(', ')}</p>}
+  </article>
+</Sayfa>

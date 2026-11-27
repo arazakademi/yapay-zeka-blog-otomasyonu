@@ -1,0 +1,16 @@
+---
+// Anasayfa: tüm yazılar, en yenisi üstte.
+import { getCollection } from 'astro:content';
+import Sayfa from '../layouts/Sayfa.astro';
+const yazilar = (await getCollection('yazilar')).sort((a, b) => b.data.tarih.getTime() - a.data.tarih.getTime());
+const tarih = (d: Date) => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Sayfa>
+  {yazilar.map((y) => (
+    <article>
+      <h2><a href={`/yazi/${y.id}`}>{y.data.baslik}</a></h2>
+      <div class="tarih">{tarih(y.data.tarih)}</div>
+      <p>{y.data.aciklama}</p>
+    </article>
+  ))}
+</Sayfa>

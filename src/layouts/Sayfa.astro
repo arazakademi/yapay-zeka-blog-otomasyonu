@@ -1,0 +1,33 @@
+---
+// Her sayfanın ortak çerçevesi: başlık, menü ve görünüm.
+import ayarlar from '../../ayarlar.json';
+interface Props { baslik?: string; aciklama?: string }
+const { baslik, aciklama } = Astro.props;
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{baslik ? `${baslik} · ${ayarlar.site_adi}` : ayarlar.site_adi}</title>
+    {aciklama && <meta name="description" content={aciklama} />}
+  </head>
+  <body>
+    <header><a href="/" class="site">{ayarlar.site_adi}</a></header>
+    <main><slot /></main>
+    <footer>Bu blogdaki yazılar yapay zekâ ile yazılır ve otomatik olarak denetlenir.</footer>
+  </body>
+</html>
+<style is:global>
+  :root { --zemin: #fbfaf7; --metin: #1d1d1b; --soluk: #6b6b66; --vurgu: #2f6f5e; --cizgi: #e4e1da; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --zemin: #161614; --metin: #ecebe6; --soluk: #a3a29b; --vurgu: #7cc4ad; --cizgi: #2c2b28; } }
+  body { margin: 0; background: var(--zemin); color: var(--metin); font: 18px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 32px; padding-bottom: 8px; border-bottom: 1px solid var(--cizgi); }
+  .site { font-weight: 700; font-size: 1.2rem; color: var(--metin); text-decoration: none; }
+  footer { color: var(--soluk); font-size: .85rem; padding-top: 48px; padding-bottom: 32px; }
+  a { color: var(--vurgu); }
+  h1 { line-height: 1.25; margin-top: 32px; }
+  h2 { margin-top: 2em; line-height: 1.3; }
+  .tarih, .etiket { color: var(--soluk); font-size: .9rem; }
+</style>
