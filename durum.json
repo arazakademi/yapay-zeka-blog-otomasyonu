@@ -1,12 +1,16 @@
 {
   "gunluk": {
-    "tarih": "2026-11-27",
+    "tarih": "2026-11-28",
     "yazi": 1
   },
   "yazilanlar": {
     "1": {
       "slug": "evde-kompost-nasil-yapilir-apartmanda-kokusuz-kompost-rehberi",
       "tarih": "2026-11-27"
+    },
+    "2": {
+      "slug": "balkonda-domates-yetistirmek-saksi-gunes-ve-sulama-rehberi",
+      "tarih": "2026-11-28"
     }
   }
 }
